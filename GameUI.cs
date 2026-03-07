@@ -32,10 +32,6 @@ public class GameUI : MonoBehaviour
         _damageButton.onClick.AddListener(OnDamageClick);
     }
 
-    private void OnDamageClick()
-    {
-        _healthLine.fillAmount -= 0.1f;
-    }
 
     private void OnDisable()
     {
@@ -47,6 +43,11 @@ public class GameUI : MonoBehaviour
         _inputField.onValueChanged.RemoveListener(OnInputFieldChange);
     }
 
+    private void OnDamageClick()
+    {
+        _healthLine.fillAmount -= 0.1f;
+        Debug.Log($"The player has taken damage {1-_healthLine.fillAmount}");
+    }
     private void OnInputFieldChange(string text)
     {
         _userName = _inputField.text;
