@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -59,6 +60,7 @@ public class Player : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         Debug.Log($"OnTriggerExit2D {other.gameObject.name}");
+        
         
         Color playerColor = gameObject.GetComponent<SpriteRenderer>().color;
         Color enemyColor = other.gameObject.GetComponent<SpriteRenderer>().color;
